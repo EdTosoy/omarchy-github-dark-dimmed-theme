@@ -23,7 +23,7 @@ See [DESIGN.md](DESIGN.md) for the design contract, reference hierarchy, decisio
 
 Install from GitHub:
 
-    omarchy theme install https://github.com/EdTosoy/omarchy-github-dimmed-theme
+    omarchy theme install https://github.com/EdTosoy/omarchy-github-dark-dimmed-theme
 
 Then select **github-dimmed** in the theme switcher with **Super + Ctrl + T**.
 
