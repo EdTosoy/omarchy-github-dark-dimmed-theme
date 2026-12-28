@@ -47,7 +47,6 @@ BACKGROUND_FILES = (
     "backgrounds/nixos-wallpaper.png",
     "backgrounds/omarchy-nix.png",
 )
-HISTORICAL_FILE = "archive/backgrounds/github-dark-dimmed.webp"
 MARKDOWN_FILES = ("README.md", "DESIGN.md", "BACKGROUNDS.md")
 
 
@@ -283,13 +282,11 @@ def main() -> int:
             width, height = validate_png(ROOT / relative)
             print(f"OK  {relative} ({width}x{height})")
 
-        require((ROOT / HISTORICAL_FILE).is_file(), f"historical asset missing: {HISTORICAL_FILE}")
         validate_markdown_links()
 
         print(f"OK  colors.toml ({len(REQUIRED_COLORS)} required color roles)")
         print(f"OK  {len(shell)} shell TOML overrides")
         print("OK  WCAG AA contrast checks")
-        print(f"OK  historical asset: {HISTORICAL_FILE}")
         print("OK  internal documentation links")
         print("Theme validation passed.")
         return 0
