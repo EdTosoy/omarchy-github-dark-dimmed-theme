@@ -19,3 +19,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+Scope clarification
+
+This MIT license applies to project-authored source code, theme configuration,
+validation scripts, tests, and documentation in this repository, where
+copyright applies, except for material identified below.
+
+It does not grant rights in the complete wallpaper files:
+- backgrounds/nixos-wallpaper.png
+- backgrounds/omarchy-nix.png
+
+NixOS logo and wordmark elements within those images are attributed separately
+under Creative Commons Attribution 4.0 International (CC BY 4.0), as described
+in BACKGROUNDS.md. That attribution does not place either complete wallpaper
+composition under CC BY 4.0 or under this MIT license. The repository does not
+assert a separate license for the complete compositions. See DISTRIBUTION.md
+for the current asset-rights status.

@@ -37,3 +37,19 @@ NixOS branding elements, not the authorship of the full wallpaper compositions.
 The NixOS branding repository requests attribution, a link to the license, and
 an indication when changes are made. See its
 [license and attribution guidance](https://github.com/NixOS/branding#license-and-attribution).
+
+## License scope of the complete wallpaper files
+
+The CC BY 4.0 notice above applies to the NixOS branding elements. It does not
+by itself license the rest of either composed wallpaper. The repository's
+root MIT license is not intended as a blanket license for these two PNG
+compositions. The project history and current asset notes do not establish
+the complete compositions' author or separate license terms. No additional
+reuse, adaptation, or redistribution rights for the complete compositions
+are asserted here. Obtain permission from the relevant composition rights
+holder before reusing either complete image beyond access to this repository.
+
+This clarification does not change the NixOS attribution or the independent
+status of the Omarchy/NixOS composition. It keeps the project's software
+license distinct from the third-party branding and from rights in the full
+wallpaper artwork.

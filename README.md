@@ -25,14 +25,18 @@ Install from GitHub:
 
     omarchy theme install https://github.com/EdTosoy/omarchy-github-dark-dimmed-theme
 
-Then select **github-dark-dimmed** in the theme switcher with **Super + Ctrl + T**. Omarchy derives this installed theme name from the repository name by removing the `omarchy-` prefix and `-theme` suffix.
+Omarchy clones the repository into `~/.config/omarchy/themes/github-dark-dimmed` and activates it as part of installation. The installed name is derived from the repository name by removing the `omarchy-` prefix and `-theme` suffix.
 
-To update an installed theme:
+To activate it again later, select **github-dark-dimmed** in the theme switcher with **Super + Ctrl + T**, or run:
+
+    omarchy theme set github-dark-dimmed
+
+To update installed themes:
 
     omarchy theme update
     omarchy theme set github-dark-dimmed
 
-The update command pulls the repository changes; reselecting the theme applies the updated files to the active desktop.
+`omarchy theme update` pulls all user-installed Git themes; the second command reapplies this theme so the refreshed files become active.
 
 ## Background
 
@@ -49,6 +53,7 @@ Both are intentional visual choices for this Omarchy theme. They do not change i
 - shell.*.toml — section-level shell overrides for controls, menus, popups, tooltips, notifications, authentication, and lock-screen surfaces. Each replaces only its named section in Omarchy's generated shell configuration, preserving the unrelated generated sections.
 - DESIGN.md — the design contract, reference hierarchy, principles, and review criteria.
 - BACKGROUNDS.md — the selectable backgrounds and attribution.
+- DISTRIBUTION.md — compatibility target, license scope, install/update verification, and release checks.
 - backgrounds/ — two selectable NixOS and Omarchy/NixOS wallpapers.
 
 The theme intentionally avoids prescribing a bar layout, dock, font, spacing scale, terminal transparency, cursor theme, or Hyprland window geometry. Those are workstation preferences rather than part of this theme's identity.
@@ -60,7 +65,7 @@ Run the standard-library integrity checks locally:
     python3 -m unittest discover -s tests -v
     python3 scripts/validate_theme.py
 
-The checks validate the required palette roles, shell TOML, documented contrast pairs, complete PNG chunk integrity and image dimensions, NixOS asset attribution, and local documentation links. GitHub Actions runs the same validator for relevant changes.
+The checks validate required palette roles, the seven Omarchy shell override schemas, documented contrast pairs, PNG integrity and dimensions, NixOS attribution, and local documentation links. GitHub Actions runs the regression tests and validator for theme, script, test, license, and documentation changes. See [DISTRIBUTION.md](DISTRIBUTION.md) for the pinned compatibility target, license scope, and release checks.
 
 ## Preview and marketplace
 
