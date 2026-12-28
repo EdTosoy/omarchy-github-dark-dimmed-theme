@@ -57,6 +57,7 @@ The theme intentionally avoids prescribing a bar layout, dock, font, spacing sca
 
 Run the standard-library integrity checks locally:
 
+    python3 -m unittest discover -s tests -v
     python3 scripts/validate_theme.py
 
 The checks validate the required palette roles, shell TOML, documented contrast pairs, complete PNG chunk integrity and image dimensions, NixOS asset attribution, and local documentation links. GitHub Actions runs the same validator for relevant changes.
