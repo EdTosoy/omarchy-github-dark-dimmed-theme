@@ -25,11 +25,14 @@ Install from GitHub:
 
     omarchy theme install https://github.com/EdTosoy/omarchy-github-dark-dimmed-theme
 
-Then select **github-dimmed** in the theme switcher with **Super + Ctrl + T**.
+Then select **github-dark-dimmed** in the theme switcher with **Super + Ctrl + T**. Omarchy derives this installed theme name from the repository name by removing the `omarchy-` prefix and `-theme` suffix.
 
 To update an installed theme:
 
     omarchy theme update
+    omarchy theme set github-dark-dimmed
+
+The update command pulls the repository changes; reselecting the theme applies the updated files to the active desktop.
 
 ## Background
 
@@ -38,7 +41,7 @@ The theme includes two selectable blue-on-black backgrounds:
 - `backgrounds/nixos-wallpaper.png` — the NixOS logo and wordmark.
 - `backgrounds/omarchy-nix.png` — the combined Omarchy/NixOS emblem.
 
-Both are intentional visual choices for this Omarchy theme. They do not change its GitHub Dark Dimmed identity. Omarchy's native behavior selects `nixos-wallpaper.png` first, then cycles to `omarchy-nix.png` when the same theme is selected again. Users remain free to choose another background afterward. See [BACKGROUNDS.md](BACKGROUNDS.md).
+Both are intentional visual choices for this Omarchy theme. They do not change its GitHub Dark Dimmed identity. With no additional user-supplied backgrounds, Omarchy's alphabetical ordering selects `nixos-wallpaper.png` first, then cycles to `omarchy-nix.png` when the same theme is selected again. Backgrounds added under `~/.config/omarchy/backgrounds/github-dark-dimmed/` can change that order. Users remain free to choose another background afterward. See [BACKGROUNDS.md](BACKGROUNDS.md).
 
 ## What's included
 
