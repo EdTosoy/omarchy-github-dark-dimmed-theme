@@ -6,22 +6,27 @@ on:
       - "colors.toml"
       - "shell.*.toml"
       - "backgrounds/**"
-      - "scripts/validate_theme.py"
+      - "scripts/**"
+      - "tests/**"
       - ".github/workflows/validate-theme.yml"
+      - "LICENSE"
       - "README.md"
       - "DESIGN.md"
       - "BACKGROUNDS.md"
+      - "DISTRIBUTION.md"
   pull_request:
     paths:
       - "colors.toml"
       - "shell.*.toml"
       - "backgrounds/**"
-      - "archive/backgrounds/**"
-      - "scripts/validate_theme.py"
+      - "scripts/**"
+      - "tests/**"
       - ".github/workflows/validate-theme.yml"
+      - "LICENSE"
       - "README.md"
       - "DESIGN.md"
       - "BACKGROUNDS.md"
+      - "DISTRIBUTION.md"
   workflow_dispatch:
 
 permissions:
