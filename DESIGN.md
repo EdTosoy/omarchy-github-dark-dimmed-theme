@@ -66,7 +66,7 @@ A user should be able to distinguish the desktop canvas, inset panels, raised su
 
 ### Purposeful color
 
-Blue is reserved for interaction, focus, links, and selected states. Green, yellow, and red retain semantic meaning. Color should explain what is happening, not merely make the interface look active.
+Blue is reserved for interaction, focus, links, and selected component states. Text selection inside editable controls is a separate interaction state. Green, yellow, and red retain semantic meaning. Color should explain what is happening, not merely make the interface look active.
 
 GitHub's 2026 brand guidance favors a restricted palette of neutrals and accents, with accent text and accent borders used sparingly. Apply that principle to the desktop: keep ordinary surfaces and borders neutral, make keyboard focus unmistakable, and avoid turning every active or decorative element blue.
 
@@ -127,7 +127,7 @@ Neutrals establish the workspace. They should remain visually dominant.
 
 ### 2. Blue identifies interaction
 
-Use GitHub blue for focus, links, selection, and active indicators.
+Use GitHub blue for focus, links, selected component states, text selection, and active indicators. Keep component selection (such as a highlighted menu row) distinct in the documentation from text selection inside an editable field.
 
 - Focus must be distinguishable from ordinary hover.
 - Selected rows use the blue selection surface with bright text.
@@ -206,9 +206,11 @@ Borders should define structure, not decorate every edge. The shell uses quiet b
 | Role | Hex | Use |
 | --- | --- | --- |
 | Accent blue | `#539bf5` | Keyboard focus, links, active indicators and interactive emphasis |
-| Selection surface | `#264466` | Selected menu rows and text-selection surfaces |
+| Selected-row / lock text-selection fill | `#264466` | Selected menu rows and selected text in the lock input |
 
-Blue should not be applied to every icon, label, border, or hover state. A visible blue focus state is more useful when ordinary hover remains neutral. Keep accent use intentional so the active state remains easy to find. Menu selection uses a blue fill and bright selected text; it does not need a second blue outline.
+Shared editable controls use the accent blue at a translucent fill for text selection (`selection-color` / `selection-fill-alpha`). This is distinct from the solid menu-row selected background and the lock input's own text-selection fill.
+
+Blue should not be applied to every icon, label, border, or hover state. A visible blue focus state is more useful when ordinary hover remains neutral. Keep accent use intentional so the active state remains easy to find. A selected menu row uses the `#264466` blue fill and bright selected text; it does not need a second blue outline. This component-selected state is not the same as selecting text inside an editable control, which uses that control's text-selection treatment.
 
 ### Semantic colors
 
