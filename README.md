@@ -45,9 +45,8 @@ Both are intentional visual choices for this Omarchy theme. They do not change i
 - colors.toml — the core GitHub Dark Dimmed palette used by Omarchy's generated application themes.
 - shell.*.toml — section-level shell overrides for controls, menus, popups, tooltips, notifications, authentication, and lock-screen surfaces. Each replaces only its named section in Omarchy's generated shell configuration, preserving the unrelated generated sections.
 - DESIGN.md — the design contract, reference hierarchy, principles, and review criteria.
-- BACKGROUNDS.md — the selectable backgrounds and historical asset archive.
+- BACKGROUNDS.md — the selectable backgrounds and attribution.
 - backgrounds/ — two selectable NixOS and Omarchy/NixOS wallpapers.
-- archive/backgrounds/ — historical artwork retained outside the active theme-background collection.
 
 The theme intentionally avoids prescribing a bar layout, dock, font, spacing scale, terminal transparency, cursor theme, or Hyprland window geometry. Those are workstation preferences rather than part of this theme's identity.
 
@@ -57,7 +56,7 @@ Run the standard-library integrity checks locally:
 
     python3 scripts/validate_theme.py
 
-The checks validate the required palette roles, shell TOML, documented contrast pairs, complete PNG chunk integrity and image dimensions, the historical archive, and local documentation links. GitHub Actions runs the same validator for relevant changes.
+The checks validate the required palette roles, shell TOML, documented contrast pairs, complete PNG chunk integrity and image dimensions, NixOS asset attribution, and local documentation links. GitHub Actions runs the same validator for relevant changes.
 
 ## Preview and marketplace
 
