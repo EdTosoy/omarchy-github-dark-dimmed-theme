@@ -6,7 +6,6 @@ on:
       - "colors.toml"
       - "shell.*.toml"
       - "backgrounds/**"
-      - "archive/backgrounds/**"
       - "scripts/validate_theme.py"
       - ".github/workflows/validate-theme.yml"
       - "README.md"
