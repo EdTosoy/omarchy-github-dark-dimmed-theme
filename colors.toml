@@ -1,0 +1,50 @@
+# GitHub Dark Dimmed for Omarchy
+# Color-use hierarchy:
+# 1. Neutral colors dominate surfaces, borders and normal text.
+# 2. Blue identifies interaction in shell UI: focus, links, selection and active state.
+# 3. Red, yellow, green and cyan communicate semantic status.
+# 4. Orange, purple and brown support syntax highlighting and technical content.
+# Keep these roles distinct. Do not use technical-content hues as decorative shell accents.
+# Bright variants are ANSI/syntax support shades, not additional semantic roles.
+#
+# Keep application colors here; shell-specific surface treatments live in
+# shell.<section>.toml so they can be tuned without replacing shell defaults.
+
+mode = "dark"
+
+# 1. Neutral foundation: surfaces and text
+background = "#22272e"
+dark_background = "#1c2128"
+darker_background = "#181e25"
+lighter_background = "#2d333b"
+
+foreground = "#adbac7"
+dark_foreground = "#768390"
+light_foreground = "#cdd9e5"
+bright_foreground = "#e6edf3"
+muted = "#636e7b"
+
+# 2. Interaction: blue is reserved for interactive emphasis in shell UI.
+# blue also supplies the standard ANSI blue slot for terminal compatibility.
+accent = "#539bf5"
+blue = "#539bf5"
+selection = "#264466"
+
+# 3. Semantic status colors
+red = "#f47067"
+yellow = "#daaa3f"
+green = "#57ab5a"
+cyan = "#39c5cf"
+
+# 4. Additional technical-content hues (ANSI / syntax highlighting)
+orange = "#cc6b2c"
+magenta = "#b083f0"
+brown = "#986d4a"
+
+# Bright ANSI / syntax variants
+bright_red = "#ff938a"
+bright_yellow = "#eac55f"
+bright_green = "#6bc46d"
+bright_cyan = "#56d4dd"
+bright_blue = "#6cb6ff"
+bright_magenta = "#dcbdfb"

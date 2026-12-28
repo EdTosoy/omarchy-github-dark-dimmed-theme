@@ -1,0 +1,14 @@
+# Notifications use the inset surface; urgency stays semantic.
+background = "#1c2128"
+background-alpha = 1.0
+text = "#adbac7"
+border = "#373e47"
+border-alpha = 1.0
+border-width = 1
+countdown = "#539bf5"
+shadow-color = "#181e25"
+shadow-alpha = 0.16
+shadow-blur = 16
+shadow-spread = 0
+shadow-offset-x = 0
+shadow-offset-y = 4

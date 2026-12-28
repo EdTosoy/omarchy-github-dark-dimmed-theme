@@ -1,0 +1,20 @@
+# Main menu and app-grid surface.
+# Selection is carried by the blue fill and bright text, not a second accent outline.
+background = "#22272e"
+background-alpha = 1.0
+text = "#adbac7"
+border = "#373e47"
+border-alpha = 1.0
+border-width = 1
+scrim = "#181e25"
+scrim-alpha = 0.58
+selected-background = "#264466"
+selected-background-alpha = 0.92
+selected-text = "#e6edf3"
+selected-border-width = 0
+shadow-color = "#181e25"
+shadow-alpha = 0.18
+shadow-blur = 18
+shadow-spread = 0
+shadow-offset-x = 0
+shadow-offset-y = 5

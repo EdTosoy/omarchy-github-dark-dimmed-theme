@@ -1,0 +1,7 @@
+# Raised tooltip surface; no shadow needed for this small layer.
+background = "#2d333b"
+background-alpha = 1.0
+text = "#adbac7"
+border = "#444c56"
+border-alpha = 0.90
+border-width = 1

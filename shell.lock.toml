@@ -1,0 +1,14 @@
+# Lock input: quiet while idle, blue while active, red on error.
+# The placeholder is a role-specific neutral with AA contrast on the inset field.
+background = "#1c2128"
+background-alpha = 0.96
+text = "#adbac7"
+placeholder = "#8b949e"
+text-error = "#f47067"
+border = "#373e47"
+border-active = "#539bf5"
+border-error = "#f47067"
+border-alpha = 1.0
+border-width = 1
+selection = "#264466"
+selection-alpha = 0.58

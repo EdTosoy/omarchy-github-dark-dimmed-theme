@@ -1,0 +1,28 @@
+# Shared control states. Blue is reserved for actual focus and selection.
+normal-color = "#768390"
+normal-border = "#768390"
+normal-fill-alpha = 0.03
+normal-border-width = 1
+normal-border-alpha = 0.30
+
+hover-cursor-color = "foreground"
+hover-cursor-border = "foreground"
+hover-cursor-fill-alpha = 0.08
+hover-cursor-border-width = 1
+hover-cursor-border-alpha = 0.32
+
+focus-color = "accent"
+focus-border = "accent"
+focus-fill-alpha = 0.12
+focus-border-width = 2
+focus-border-alpha = 0.95
+
+selected-color = "accent"
+selected-fill-alpha = 0.18
+selected-border-width = 0
+
+pressed-color = "accent"
+pressed-fill-alpha = 0.24
+
+selection-color = "accent"
+selection-fill-alpha = 0.35

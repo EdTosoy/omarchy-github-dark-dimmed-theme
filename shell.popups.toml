@@ -1,0 +1,13 @@
+# Bar flyouts, OSD, tray and dock popup surfaces.
+background = "#1c2128"
+background-alpha = 1.0
+text = "#adbac7"
+border = "#373e47"
+border-alpha = 1.0
+border-width = 1
+shadow-color = "#181e25"
+shadow-alpha = 0.20
+shadow-blur = 18
+shadow-spread = 0
+shadow-offset-x = 0
+shadow-offset-y = 5

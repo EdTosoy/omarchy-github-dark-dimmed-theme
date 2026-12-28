@@ -1,0 +1,40 @@
+name: Validate theme integrity
+
+on:
+  push:
+    paths:
+      - "colors.toml"
+      - "shell.*.toml"
+      - "backgrounds/**"
+      - "archive/backgrounds/**"
+      - "scripts/validate_theme.py"
+      - ".github/workflows/validate-theme.yml"
+      - "README.md"
+      - "DESIGN.md"
+      - "BACKGROUNDS.md"
+  pull_request:
+    paths:
+      - "colors.toml"
+      - "shell.*.toml"
+      - "backgrounds/**"
+      - "archive/backgrounds/**"
+      - "scripts/validate_theme.py"
+      - ".github/workflows/validate-theme.yml"
+      - "README.md"
+      - "DESIGN.md"
+      - "BACKGROUNDS.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validate theme assets, palette, contrast and documentation
+        run: python scripts/validate_theme.py
