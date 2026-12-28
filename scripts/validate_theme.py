@@ -11,43 +11,42 @@ import tomllib
 import zlib
 from pathlib import Path
 
+try:
+    from .theme_schema import (
+        NUMBER_RANGES,
+        OMARCHY_SUPPORTED_SHELL_SECTIONS,
+        REQUIRED_THEME_SHELL_SECTIONS,
+        SECTION_FIELD_SCHEMAS,
+    )
+except ImportError:
+    from theme_schema import (
+        NUMBER_RANGES,
+        OMARCHY_SUPPORTED_SHELL_SECTIONS,
+        REQUIRED_THEME_SHELL_SECTIONS,
+        SECTION_FIELD_SCHEMAS,
+    )
+
 ROOT = Path(__file__).resolve().parents[1]
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 HEX_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
+CSS_WIDTH = re.compile(r"^\s*\d+(?:\.\d+)?(?:\s+\d+(?:\.\d+)?){0,3}\s*$")
+HEX_LITERAL = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 
 REQUIRED_COLORS = {
-    "background",
-    "dark_background",
-    "darker_background",
-    "lighter_background",
-    "foreground",
-    "dark_foreground",
-    "light_foreground",
-    "bright_foreground",
-    "muted",
-    "accent",
-    "blue",
-    "selection",
-    "red",
-    "yellow",
-    "green",
-    "cyan",
-    "orange",
-    "magenta",
-    "brown",
-    "bright_red",
-    "bright_yellow",
-    "bright_green",
-    "bright_cyan",
-    "bright_blue",
-    "bright_magenta",
+    "background", "dark_background", "darker_background", "lighter_background",
+    "foreground", "dark_foreground", "light_foreground", "bright_foreground",
+    "muted", "accent", "blue", "selection", "red", "yellow", "green", "cyan",
+    "orange", "magenta", "brown", "bright_red", "bright_yellow", "bright_green",
+    "bright_cyan", "bright_blue", "bright_magenta",
 }
-
 BACKGROUND_FILES = (
     "backgrounds/nixos-wallpaper.png",
     "backgrounds/omarchy-nix.png",
 )
 MARKDOWN_FILES = ("README.md", "DESIGN.md", "BACKGROUNDS.md")
+REQUIRED_ATTRIBUTION = (
+    "Simon Frankau", "Tim Cuthbertson", "Daniel Baker", "NixOS/branding", "CC BY 4.0",
+)
 
 
 class ValidationError(Exception):
@@ -60,8 +59,10 @@ def require(condition: bool, message: str) -> None:
 
 
 def parse_hex(value: str, label: str) -> tuple[int, int, int]:
-    require(isinstance(value, str) and HEX_COLOR.fullmatch(value) is not None,
-            f"{label} must be a six-digit #RRGGBB color; got {value!r}")
+    require(
+        isinstance(value, str) and HEX_COLOR.fullmatch(value) is not None,
+        f"{label} must be a six-digit #RRGGBB color; got {value!r}",
+    )
     return tuple(int(value[index:index + 2], 16) for index in (1, 3, 5))
 
 
@@ -104,7 +105,7 @@ def validate_colors() -> dict[str, str]:
     with path.open("rb") as source:
         colors = tomllib.load(source)
 
-    require(colors.get("mode") == "dark", "colors.toml must declare mode = \"dark\"")
+    require(colors.get("mode") == "dark", 'colors.toml must declare mode = "dark"')
     missing = sorted(REQUIRED_COLORS - colors.keys())
     require(not missing, f"colors.toml is missing required roles: {', '.join(missing)}")
 
@@ -114,15 +115,84 @@ def validate_colors() -> dict[str, str]:
     return colors
 
 
+def _validate_shell_field(section: str, key: str, value: object, kind: str) -> None:
+    label = f"shell.{section}.toml[{key!r}]"
+
+    if kind in {"color", "paint", "string"}:
+        require(isinstance(value, str) and bool(value.strip()),
+                f"{label} must be a non-empty string")
+        if kind in {"color", "paint"} and value.startswith("#"):
+            require(HEX_LITERAL.fullmatch(value) is not None,
+                    f"{label} has an invalid hexadecimal color: {value!r}")
+        return
+
+    if kind == "alpha":
+        require(
+            isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value) and 0.0 <= value <= 1.0,
+            f"{label} must be a finite number from 0 to 1; got {value!r}",
+        )
+        return
+
+    if kind == "width":
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            require(math.isfinite(value) and value >= 0,
+                    f"{label} must be a non-negative width; got {value!r}")
+            return
+        require(
+            isinstance(value, str) and CSS_WIDTH.fullmatch(value) is not None,
+            f"{label} must be a non-negative width or a CSS-style list of 1-4 widths; got {value!r}",
+        )
+        return
+
+    if kind in NUMBER_RANGES:
+        low, high = NUMBER_RANGES[kind]
+        require(
+            isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value) and low <= value <= high,
+            f"{label} must be a finite number from {low:g} to {high:g}; got {value!r}",
+        )
+        return
+
+    raise ValidationError(f"Internal validator schema error: unknown field kind {kind!r}")
+
+
 def validate_shell_toml() -> dict[str, dict[str, object]]:
     files = sorted(ROOT.glob("shell.*.toml"))
     require(bool(files), "No shell.<section>.toml overrides were found")
+
+    found_sections: set[str] = set()
     parsed: dict[str, dict[str, object]] = {}
 
     for path in files:
-        with path.open("rb") as source:
-            parsed[path.name] = tomllib.load(source)
+        require(path.is_file(), f"shell override is not a regular file: {path.name}")
+        section = path.name.removeprefix("shell.").removesuffix(".toml")
+        require(
+            section in OMARCHY_SUPPORTED_SHELL_SECTIONS,
+            f"{path.name} names an unsupported Omarchy shell section",
+        )
+        require(
+            section in SECTION_FIELD_SCHEMAS,
+            f"{path.name} has no validator schema; review the pinned Omarchy schema before adding it",
+        )
+        require(section not in found_sections, f"duplicate shell section override: {section}")
+        found_sections.add(section)
 
+        with path.open("rb") as source:
+            values = tomllib.load(source)
+
+        field_schema = SECTION_FIELD_SCHEMAS[section]
+        for key, value in values.items():
+            require(key in field_schema, f"{path.name} contains unsupported key {key!r}")
+            _validate_shell_field(section, key, value, field_schema[key])
+
+        parsed[path.name] = values
+
+    missing = sorted(REQUIRED_THEME_SHELL_SECTIONS - found_sections)
+    require(
+        not missing,
+        f"missing required shell overrides: {', '.join(f'shell.{name}.toml' for name in missing)}",
+    )
     return parsed
 
 
@@ -144,7 +214,10 @@ def validate_contrast(
     selected = menu.get("selected-background")
     selected_alpha = menu.get("selected-background-alpha")
     require(isinstance(selected, str), "shell.menu.toml must define selected-background")
-    require(isinstance(selected_alpha, (int, float)), "shell.menu.toml must define selected-background-alpha")
+    require(
+        isinstance(selected_alpha, (int, float)) and not isinstance(selected_alpha, bool),
+        "shell.menu.toml must define selected-background-alpha",
+    )
     selected_effective = blend(selected, colors["background"], float(selected_alpha))
     selected_fg = menu.get("selected-text", colors["bright_foreground"])
     ratio = contrast_ratio(str(selected_fg), selected_effective)
@@ -193,11 +266,13 @@ def validate_png(path: Path) -> tuple[int, int]:
         require(actual_crc == expected_crc, f"PNG CRC mismatch in {chunk_type!r}: {relative}")
 
         if chunk_index == 0:
-            require(chunk_type == b"IHDR" and length == 13, f"PNG must start with a valid IHDR: {relative}")
+            require(chunk_type == b"IHDR" and length == 13,
+                    f"PNG must start with a valid IHDR: {relative}")
             width, height, bit_depth, color_type, compression, filtering, interlace = struct.unpack(
                 ">IIBBBBB", chunk_data
             )
-            require(compression == 0 and filtering == 0, f"unsupported PNG compression/filter method: {relative}")
+            require(compression == 0 and filtering == 0,
+                    f"unsupported PNG compression/filter method: {relative}")
             require(interlace in (0, 1), f"invalid PNG interlace method: {relative}")
             channels_by_type = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
             require(color_type in channels_by_type, f"unsupported PNG color type: {relative}")
@@ -208,7 +283,8 @@ def validate_png(path: Path) -> tuple[int, int]:
                 4: (8, 16),
                 6: (8, 16),
             }
-            require(bit_depth in valid_depths[color_type], f"invalid PNG bit depth: {relative}")
+            require(bit_depth in valid_depths[color_type],
+                    f"invalid PNG bit depth: {relative}")
         elif chunk_type == b"IHDR":
             raise ValidationError(f"PNG contains more than one IHDR: {relative}")
 
@@ -254,6 +330,7 @@ def validate_png(path: Path) -> tuple[int, int]:
     )
     return width, height
 
+
 def validate_markdown_links() -> None:
     link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
     for name in MARKDOWN_FILES:
@@ -272,6 +349,21 @@ def validate_markdown_links() -> None:
                 )
 
 
+def validate_background_attribution() -> None:
+    path = ROOT / "BACKGROUNDS.md"
+    require(path.is_file(), "background attribution document is missing: BACKGROUNDS.md")
+    content = path.read_text(encoding="utf-8")
+    missing = [fragment for fragment in REQUIRED_ATTRIBUTION if fragment not in content]
+    require(
+        not missing,
+        f"BACKGROUNDS.md is missing required NixOS attribution details: {', '.join(missing)}",
+    )
+    require(
+        "creativecommons.org/licenses/by/4.0/" in content,
+        "BACKGROUNDS.md must link to the Creative Commons BY 4.0 license",
+    )
+
+
 def main() -> int:
     try:
         colors = validate_colors()
@@ -283,10 +375,12 @@ def main() -> int:
             print(f"OK  {relative} ({width}x{height})")
 
         validate_markdown_links()
+        validate_background_attribution()
 
         print(f"OK  colors.toml ({len(REQUIRED_COLORS)} required color roles)")
-        print(f"OK  {len(shell)} shell TOML overrides")
+        print(f"OK  {len(shell)} schema-validated shell TOML overrides")
         print("OK  WCAG AA contrast checks")
+        print("OK  NixOS background attribution")
         print("OK  internal documentation links")
         print("Theme validation passed.")
         return 0
