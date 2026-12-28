@@ -89,7 +89,6 @@ Keep both original images in Omarchy's native `backgrounds/` directory:
 
 This allows Omarchy's standard preview and theme-switching workflow to offer both choices. Users remain free to choose a different background after activation. The theme provides deliberate options; it does not lock the workstation to either image.
 
-Keep the former GitHub Dark Dimmed artwork under `archive/backgrounds/` for repository history only.
 
 ### Accessible by default
 
@@ -273,7 +272,7 @@ Keep these constraints when extending the theme:
 - Do not use mascots, campaign-style illustration, or event-branding treatments as desktop decoration.
 - Do not sacrifice readability to preserve a dimmed color in a role where it is not legible.
 - Do not use orange, purple/magenta, or brown as decorative shell accents.
-- Include the approved NixOS and Omarchy/NixOS images as selectable backgrounds without changing the GitHub Dark Dimmed palette or identity. Keep historical artwork under archive/backgrounds/.
+- Include the approved NixOS and Omarchy/NixOS images as selectable backgrounds without changing the GitHub Dark Dimmed palette or identity.
 
 ## Review checklist
 
