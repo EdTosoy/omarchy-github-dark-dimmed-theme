@@ -17,14 +17,6 @@ The top-level `backgrounds/` directory is Omarchy's standard location for active
 
 Both images are available as theme background choices. The current Omarchy theme setter sorts filenames alphabetically: the first activation therefore selects `nixos-wallpaper.png`; selecting the same theme again advances to `omarchy-nix.png`, then cycles back. Users may also choose another wallpaper at any time; the theme does not lock the workstation to either image.
 
-## Historical artwork
-
-The former GitHub Dark Dimmed design image remains at:
-
-    archive/backgrounds/github-dark-dimmed.webp
-
-It is retained for repository history only. It is not part of the active background collection and is not selected by Omarchy.
-
 ## Attribution and license
 
 The NixOS snowflake/logomark and NixOS wordmark/logotype elements incorporated
